@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'Adminapp/css/dashboard.css' %}">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>SMS Admin</h2>
+            <p>Student Management System</p>
+        </div>
+        <ul>
+            <li><a href="{% url 'adminapp:admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{% url 'adminapp:student_list' %}"><i class="fas fa-user-graduate"></i> Students</a></li>
+            <li><a href="{% url 'adminapp:view_queries' %}"><i class="fas fa-question-circle"></i> Queries</a></li>
+            <li><a href="{% url 'auth:logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Admin Dashboard</h1>
+            <div class="user-info">
+                <img src="https://via.placeholder.com/40" alt="Admin Avatar">
+                <div>
+                    <p>{{ user.get_full_name|default:user.username }}</p>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <div class="stat-icon students">
+                    <i class="fas fa-user-graduate"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ student_count }}</h3>
+                    <p>Total Students</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon queries">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ query_count }}</h3>
+                    <p>Total Queries</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ pending_query_count }}</h3>
+                    <p>Pending Queries</p>
+                </div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon subjects">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="stat-details">
+                    <h3>{{ subject_count }}</h3>
+                    <p>Total Subjects</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Student Management Section -->
+        <div class="quick-actions">
+            <h2><i class="fas fa-user-graduate"></i> Student Management</h2>
+            <div class="actions-grid">
+                <a href="{% url 'adminapp:add_student' %}" class="action-btn">
+                    <i class="fas fa-user-plus"></i>
+                    <span>Add New Student</span>
+                </a>
+                
+                <a href="{% url 'adminapp:student_list' %}" class="action-btn">
+                    <i class="fas fa-list"></i>
+                    <span>View All Students</span>
+                </a>
+                
+                <a href="{% url 'adminapp:student_list' %}" class="action-btn">
+                    <i class="fas fa-user-edit"></i>
+                    <span>Edit Students</span>
+                </a>
+                
+                <a href="{% url 'adminapp:student_list' %}" class="action-btn">
+                    <i class="fas fa-user-minus"></i>
+                    <span>Remove Students</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Academic Management Section -->
+        <div class="quick-actions">
+            <h2><i class="fas fa-graduation-cap"></i> Academic Management</h2>
+            <div class="actions-grid">
+                <a href="{% url 'adminapp:subject_list' %}" class="action-btn">
+                    <i class="fas fa-book"></i>
+                    <span>Manage Subjects</span>
+                </a>
+                
+                <a href="{% url 'adminapp:student_list' %}" class="action-btn">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Manage Marks</span>
+                </a>
+                
+                <a href="{% url 'adminapp:student_list' %}" class="action-btn">
+                    <i class="fas fa-calendar-check"></i>
+                    <span>Manage Attendance</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Query Management Section -->
+        <div class="quick-actions">
+            <h2><i class="fas fa-question-circle"></i> Query Management</h2>
+            <div class="actions-grid">
+                <a href="{% url 'adminapp:view_queries' %}?filter=pending" class="action-btn">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>Pending Queries</span>
+                </a>
+                
+                <a href="{% url 'adminapp:view_queries' %}?filter=in_progress" class="action-btn">
+                    <i class="fas fa-spinner"></i>
+                    <span>In Progress</span>
+                </a>
+                
+                <a href="{% url 'adminapp:view_queries' %}?filter=resolved" class="action-btn">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Resolved Queries</span>
+                </a>
+                
+                <a href="{% url 'adminapp:view_queries' %}" class="action-btn">
+                    <i class="fas fa-list-alt"></i>
+                    <span>All Queries</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- Recent Activities Section -->
+        <div class="quick-actions">
+            <h2><i class="fas fa-history"></i> Recent Activities</h2>
+            
+            <div class="recent-activities">
+                <!-- Recent Queries -->
+                <div class="activity-section">
+                    <h3>Recent Queries</h3>
+                    {% if recent_queries %}
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Subject</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for query in recent_queries %}
+                            <tr>
+                                <td>{{ query.student.user.get_full_name|default:query.student.user.username }}</td>
+                                <td>{{ query.subject }}</td>
+                                <td>
+                                    {% if query.status == 'pending' %}
+                                    <span class="status pending">Pending</span>
+                                    {% elif query.status == 'in_progress' %}
+                                    <span class="status progress">In Progress</span>
+                                    {% else %}
+                                    <span class="status resolved">Resolved</span>
+                                    {% endif %}
+                                </td>
+                                <td>{{ query.created_at|date:"M d, Y" }}</td>
+                                <td>
+                                    <a href="{% url 'adminapp:respond_to_query' query.id %}" class="table-action">
+                                        <i class="fas fa-reply"></i> Respond
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="view-all-link">
+                        <a href="{% url 'adminapp:view_queries' %}">View All Queries <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    {% else %}
+                    <p class="no-data">No recent queries found.</p>
+                    {% endif %}
+                </div>
+                
+                <!-- Recent Students -->
+                <div class="activity-section">
+                    <h3>Recently Added Students</h3>
+                    {% if recent_students %}
+                    <table class="activity-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Roll Number</th>
+                                <th>Class</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for student in recent_students %}
+                            <tr>
+                                <td>{{ student.user.get_full_name|default:student.user.username }}</td>
+                                <td>{{ student.roll_number }}</td>
+                                <td>{{ student.class_name }}</td>
+                                <td>
+                                    <a href="{% url 'adminapp:student_detail' student.id %}" class="table-action">
+                                        <i class="fas fa-eye"></i> View
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="view-all-link">
+                        <a href="{% url 'adminapp:student_list' %}">View All Students <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    {% else %}
+                    <p class="no-data">No recent students found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Submit Query - Student Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4CAF50;
+            --secondary-color: #2e7d32;
+            --warning-color: #FFC107;
+            --danger-color: #F44336;
+            --info-color: #2196F3;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        
+        .sidebar .logo {
+            text-align: center;
+            padding: 10px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar .logo h2 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar .logo p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+            padding: 10px 0;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar ul li a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 250px; /* Same as sidebar width */
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .view-queries-btn {
+            background-color: var(--info-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .view-queries-btn:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .view-queries-btn i {
+            margin-right: 8px;
+        }
+        
+        .query-form-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+        
+        .query-form-card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-text {
+            margin-top: 5px;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+            margin-right: 10px;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            transform: translateY(-2px);
+        }
+        
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .alert i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .query-guidelines {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .query-guidelines h3 {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .query-guidelines h3 i {
+            margin-right: 8px;
+        }
+        
+        .query-guidelines ul {
+            padding-left: 25px;
+            margin-top: 10px;
+        }
+        
+        .query-guidelines li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>Student Portal</h2>
+            <p>Student Management System</p>
+        </div>
+        <ul>
+            <li><a href="{% url 'user:user_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{% url 'user:student_profile' %}"><i class="fas fa-user"></i> My Profile</a></li>
+            <li><a href="{% url 'user:view_marks' %}"><i class="fas fa-chart-bar"></i> View Marks</a></li>
+            <li><a href="{% url 'user:view_attendance' %}"><i class="fas fa-calendar-check"></i> Attendance</a></li>
+            <li><a href="{% url 'user:view_queries' %}"><i class="fas fa-question-circle"></i> My Queries</a></li>
+            <li><a href="{% url 'user:submit_query' %}"><i class="fas fa-paper-plane"></i> Submit Query</a></li>
+            <li><a href="/"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Submit a Query</h1>
+            <a href="{% url 'user:view_queries' %}" class="view-queries-btn">
+                <i class="fas fa-history"></i> View My Queries
+            </a>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-danger{% endif %}">
+                    <i class="{% if message.tags == 'success' %}fas fa-check-circle{% elif message.tags == 'error' %}fas fa-exclamation-triangle{% endif %}"></i>
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <div class="query-guidelines">
+            <h3><i class="fas fa-lightbulb"></i> Guidelines for Submitting a Query</h3>
+            <p>Please follow these guidelines when submitting a query to ensure prompt and accurate responses:</p>
+            <ul>
+                <li>Be clear and concise in describing your issue</li>
+                <li>Mention relevant details like subject, class, etc.</li>
+                <li>For academic queries, specify the topic or chapter</li>
+                <li>For technical issues, provide steps to reproduce the problem</li>
+                <li>For administrative queries, mention relevant dates or references</li>
+            </ul>
+        </div>
+        
+        <div class="query-form-card">
+            <h2>Query Submission Form</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="subject">Subject of Query:</label>
+                    <input type="text" class="form-control" id="subject" name="subject" placeholder="Enter a descriptive subject for your query" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Query Details:</label>
+                    <textarea class="form-control" id="message" name="message" rows="5" placeholder="Please describe your query in detail..." required></textarea>
+                    <div class="form-text">Provide as much detail as possible to help us address your query effectively.</div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="reset" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Query
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

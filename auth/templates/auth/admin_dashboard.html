@@ -1,0 +1,15 @@
+
+{% block content %}
+<div class="dashboard-container">
+    <h2>Administrator Dashboard</h2>
+    <p>Welcome, Admin {{ request.user.username }}!</p>
+    
+    <div class="dashboard-content">
+        <!-- Admin dashboard content will go here -->
+        <p>This is your admin dashboard. You have access to all administration features.</p>
+    </div>
+    
+    <!-- Fix: Change 'logout' to 'auth:logout' -->
+    <a href="{% url 'auth:logout' %}" class="btn btn-danger">Logout</a>
+</div>
+{% endblock %}

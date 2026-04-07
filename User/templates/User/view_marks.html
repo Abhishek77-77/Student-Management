@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% block title %}My Marks{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1 class="mb-4">My Academic Performance</h1>
+    
+    <!-- Filters -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5>Filter Options</h5>
+        </div>
+        <div class="card-body">
+            <form method="get" class="row g-3">
+                <div class="col-md-5">
+                    <label for="subject" class="form-label">Subject</label>
+                    <select class="form-select" id="subject" name="subject">
+                        <option value="">All Subjects</option>
+                        {% for subject in subjects %}
+                            <option value="{{ subject.id }}" {% if selected_subject == subject.id %}selected{% endif %}>{{ subject.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-5">
+                    <label for="exam_type" class="form-label">Exam Type</label>
+                    <select class="form-select" id="exam_type" name="exam_type">
+                        <option value="">All Exam Types</option>
+                        {% for exam in exam_types %}
+                            <option value="{{ exam }}" {% if selected_exam_type == exam %}selected{% endif %}>{{ exam }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="submit" class="btn btn-primary w-100">Filter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    {% if marks %}
+        <!-- Marks Table -->
+        <div class="card">
+            <div class="card-header">
+                <h5>My Mark Records</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Subject</th>
+                                <th>Exam Type</th>
+                                <th>Marks</th>
+                                <th>Out Of</th>
+                                <th>Percentage</th>
+                                <th>Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for mark in marks %}
+                                <tr>
+                                    <td>{{ mark.date|date:"M d, Y" }}</td>
+                                    <td>{{ mark.subject.name }}</td>
+                                    <td>{{ mark.exam_type }}</td>
+                                    <td>{{ mark.marks_obtained }}</td>
+                                    <td>{{ mark.total_marks }}</td>
+                                    <td>
+                                        <div class="progress">
+                                            <div class="progress-bar {% if mark.percentage >= 90 %}bg-success{% elif mark.percentage >= 75 %}bg-info{% elif mark.percentage >= 60 %}bg-primary{% elif mark.percentage >= 50 %}bg-warning{% else %}bg-danger{% endif %}"
+                                                role="progressbar" 
+                                                style="width:{{ mark.percentage }}%"
+                                                aria-valuenow="{{ mark.percentage }}" 
+                                                aria-valuemin="0" 
+                                                aria-valuemax="100">
+                                                {{ mark.percentage }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if mark.percentage >= 90 %}A+
+                                        {% elif mark.percentage >= 80 %}A
+                                        {% elif mark.percentage >= 70 %}B+
+                                        {% elif mark.percentage >= 60 %}B
+                                        {% elif mark.percentage >= 50 %}C
+                                        {% elif mark.percentage >= 40 %}D
+                                        {% else %}F{% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-info">
+            <i class="bi bi-info-circle me-2"></i> No mark records found with the selected filters.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

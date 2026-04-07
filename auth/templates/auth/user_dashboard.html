@@ -1,0 +1,13 @@
+{% block content %}
+<div class="dashboard-container">
+    <h2>User Dashboard</h2>
+    <p>Welcome, {{ request.user.username }}!</p>
+    
+    <div class="dashboard-content">
+        <!-- User dashboard content will go here -->
+        <p>This is your user dashboard. You can access all user features from here.</p>
+    </div>
+    
+    <a href="{% url 'auth:logout' %}" class="btn btn-danger">Logout</a>
+</div>
+{% endblock %}

@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Respond to Query - Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2196F3;
+            --secondary-color: #0d47a1;
+            --success-color: #4CAF50;
+            --warning-color: #FFC107;
+            --danger-color: #F44336;
+            --info-color: #00BCD4;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .sidebar {
+            width: 250px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 20px 0;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+        
+        .sidebar .logo {
+            text-align: center;
+            padding: 10px 20px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .sidebar .logo h2 {
+            color: white;
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .sidebar .logo p {
+            opacity: 0.7;
+            font-size: 14px;
+        }
+        
+        .sidebar ul {
+            list-style-type: none;
+            padding: 10px 0;
+        }
+        
+        .sidebar ul li {
+            margin-bottom: 5px;
+        }
+        
+        .sidebar ul li a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .sidebar ul li a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+        
+        .sidebar ul li a i {
+            margin-right: 10px;
+            width: 20px;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 20px;
+            margin-left: 250px; /* Same as sidebar width */
+        }
+        
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        
+        .content-header h1 {
+            color: var(--secondary-color);
+            font-size: 28px;
+        }
+        
+        .back-btn {
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .back-btn:hover {
+            color: var(--secondary-color);
+        }
+        
+        .back-btn i {
+            margin-right: 8px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .card h2 {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+            font-size: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .query-details {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .query-info {
+            margin-bottom: 20px;
+        }
+        
+        .query-info p {
+            margin-bottom: 8px;
+        }
+        
+        .query-info strong {
+            color: #333;
+        }
+        
+        .query-message {
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 15px;
+            border-left: 4px solid var(--primary-color);
+            margin-top: 15px;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-pending {
+            background-color: #fff8e1;
+            color: #ff8f00;
+        }
+        
+        .status-progress {
+            background-color: #e3f2fd;
+            color: #0d47a1;
+        }
+        
+        .status-resolved {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.2);
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #1976d2;
+            transform: translateY(-2px);
+        }
+        
+        .btn i {
+            margin-right: 8px;
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="logo">
+            <h2>SMS Admin</h2>
+            <p>Student Management System</p>
+        </div>
+        <ul>
+            <li><a href="{% url 'adminapp:admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            <li><a href="{% url 'adminapp:student_list' %}"><i class="fas fa-user-graduate"></i> Students</a></li>
+            <li><a href="{% url 'adminapp:subject_list' %}"><i class="fas fa-book"></i> Subjects</a></li>
+            <li><a href="{% url 'adminapp:view_queries' %}"><i class="fas fa-question-circle"></i> Queries</a></li>
+            <li><a href="{% url 'auth:logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+    </div>
+    
+    <div class="main-content">
+        <div class="content-header">
+            <h1>Respond to Query</h1>
+            <a href="{% url 'adminapp:view_queries' %}" class="back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Queries
+            </a>
+        </div>
+        
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert {% if message.tags == 'success' %}alert-success{% elif message.tags == 'error' %}alert-danger{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+        
+        <div class="card">
+            <h2>Query Details</h2>
+            <div class="query-details">
+                <div class="query-info">
+                    <p><strong>Student:</strong> {{ query.student.user.get_full_name|default:query.student.user.username }}</p>
+                    <p><strong>Subject:</strong> {{ query.subject }}</p>
+                    <p><strong>Date:</strong> {{ query.created_at|date:"F d, Y - h:i A" }}</p>
+                    <p><strong>Status:</strong> 
+                        {% if query.status == 'pending' %}
+                            <span class="status-badge status-pending">Pending</span>
+                        {% elif query.status == 'in_progress' %}
+                            <span class="status-badge status-progress">In Progress</span>
+                        {% else %}
+                            <span class="status-badge status-resolved">Resolved</span>
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="query-message">
+                    <p><strong>Message:</strong></p>
+                    <p>{{ query.message }}</p>
+                </div>
+            </div>
+            
+            <h2>Your Response</h2>
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="response">Response</label>
+                    <textarea class="form-control" id="response" name="response" rows="5" required>{{ query.response }}</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="status">Update Status</label>
+                    <select class="form-control" id="status" name="status" required>
+                        <option value="pending" {% if query.status == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="in_progress" {% if query.status == 'in_progress' %}selected{% endif %}>In Progress</option>
+                        <option value="resolved" {% if query.status == 'resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Submit Response
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

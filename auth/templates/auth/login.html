@@ -1,0 +1,142 @@
+
+{% block title %}Login - Student Management System{% endblock %}
+
+{% block extra_css %}
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f5f5f5;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+    
+    .login-choice-container {
+        max-width: 800px;
+        width: 100%;
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .welcome-header {
+        margin-bottom: 40px;
+    }
+    
+    .welcome-header h1 {
+        color: #333;
+        font-size: 36px;
+        margin-bottom: 10px;
+    }
+    
+    .welcome-header p {
+        color: #666;
+        font-size: 18px;
+    }
+    
+    .login-options {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+    }
+    
+    .login-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+        width: 300px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .login-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+    
+    .login-card.student {
+        border-top: 5px solid #4CAF50;
+    }
+    
+    .login-card.admin {
+        border-top: 5px solid #2196F3;
+    }
+    
+    .login-card h2 {
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .login-card p {
+        color: #666;
+        margin-bottom: 25px;
+    }
+    
+    .login-card i {
+        font-size: 48px;
+        margin-bottom: 20px;
+    }
+    
+    .login-card .student-icon {
+        color: #4CAF50;
+    }
+    
+    .login-card .admin-icon {
+        color: #2196F3;
+    }
+    
+    .btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: #333;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+    
+    .btn-student {
+        background-color: #4CAF50;
+    }
+    
+    .btn-student:hover {
+        background-color: #3d8b40;
+    }
+    
+    .btn-admin {
+        background-color: #2196F3;
+    }
+    
+    .btn-admin:hover {
+        background-color: #0c7cd5;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-choice-container">
+    <div class="welcome-header">
+        <h1>Student Management System</h1>
+        <p>Please select the appropriate login option below</p>
+    </div>
+    
+    <div class="login-options">
+        <div class="login-card student">
+            <i class="fas fa-user-graduate student-icon"></i>
+            <h2>Student Login</h2>
+            <p>Access your academic records, attendance, and submit queries</p>
+            <a href="{% url 'auth:user_login' %}" class="btn btn-student">Login as Student</a>
+        </div>
+        
+        <div class="login-card admin">
+            <i class="fas fa-user-shield admin-icon"></i>
+            <h2>Administrator Login</h2>
+            <p>Manage students, subjects, attendance, and address queries</p>
+            <a href="{% url 'auth:admin_login' %}" class="btn btn-admin">Login as Administrator</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
